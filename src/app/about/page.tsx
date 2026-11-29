@@ -12,7 +12,7 @@ const fadeIn = {
 
 export default function AboutPage() {
   const { teamMembers, loading } = useTeamMembers();
-  const [selectedBatch, setSelectedBatch] = useState<'current' | '2024' | '2023'>('current');
+  const [selectedBatch, setSelectedBatch] = useState<'current' | '2025' | '2024' | '2023'>('current');
 
   // Sort team members by order field (if exists), then by role, then by name
   const sortedTeamMembers = [...teamMembers].sort((a, b) => {
@@ -52,6 +52,112 @@ export default function AboutPage() {
     
     return 0;
   });
+
+  // 2025 team data
+  const team2025 = [
+    {
+      name: 'Yuktha',
+      role: 'President',
+      imageUrl: '/yuktha.png',
+      linkedin: 'https://www.linkedin.com/in/yuktha-suresh-65b208302',
+    },
+    {
+      name: 'Swara',
+      role: 'Vice-President',
+      imageUrl: '/swara.png',
+      linkedin: 'https://www.linkedin.com/in/swarakulkarni',
+    },
+    {
+      name: 'Prithika',
+      role: 'Creative Head',
+      imageUrl: '/prithika.png',
+      linkedin: 'https://www.linkedin.com/in/prithika-senthil-310b25315',
+    },
+    {
+      name: 'Aparnaa',
+      role: 'Cash Capzz',
+      imageUrl: '/aparnaa.png',
+      linkedin: 'https://www.linkedin.com/in/aparnaa-a-s',
+    },
+    {
+      name: 'Vishwak',
+      role: 'Co-ordinator',
+      imageUrl: '/vishwak3.png',
+      linkedin: 'https://www.linkedin.com/in/c-vishwak-sena-b61212286/',
+    },
+    {
+      name: 'Barath',
+      role: 'Co-ordinator',
+      imageUrl: '/barath.png',
+      linkedin: 'https://www.linkedin.com/in/barath-s05',
+    },
+    {
+      name: 'Amil',
+      role: 'Co-ordinator',
+      imageUrl: '/amil.png',
+      linkedin: 'https://www.linkedin.com/in/amil-prabakar-838750334',
+    },
+    {
+      name: 'Ashmitha',
+      role: 'Co-ordinator',
+      imageUrl: '/ash.png',
+      linkedin: 'https://www.linkedin.com/in/ashmitha-rashmi-raju-a84053396',
+    },
+    {
+      name: 'Bhavana',
+      role: 'Co-ordinator',
+      imageUrl: '/bhavana.png',
+      linkedin: 'https://www.linkedin.com/in/bhavana-k-087775359',
+    },
+    {
+      name: 'Deeksha',
+      role: 'Co-ordinator',
+      imageUrl: '/deeksha.png',
+      linkedin: 'https://www.linkedin.com/in/deeksha-pandu-29b09732a',
+    },
+    {
+      name: 'Divyanshi',
+      role: 'Co-ordinator',
+      imageUrl: '/divyanshi.png',
+      linkedin: 'https://www.linkedin.com/in/divyanshi-tiwari-36986b337',
+    },
+    {
+      name: 'Irene',
+      role: 'Co-ordinator',
+      imageUrl: '/Irene1.png',
+      linkedin: 'https://www.linkedin.com/in/irene-maria-vinod-916725391',
+    },
+    {
+      name: 'Jaithra',
+      role: 'Co-ordinator',
+      imageUrl: '/jaithra.png',
+      linkedin: 'https://www.linkedin.com/in/jaithra-guttikonda-6b0a71337',
+    },
+    {
+      name: 'Kovidh',
+      role: 'Co-ordinator',
+      imageUrl: '/kovidh.png',
+      linkedin: 'https://www.linkedin.com/in/kovidh-chodankar',
+    },
+    {
+      name: 'Likitha',
+      role: 'Co-ordinator',
+      imageUrl: '/likitha.png',
+      linkedin: 'https://www.linkedin.com/in/likitha-n-844ba1330',
+    },
+    {
+      name: 'Srinikesh',
+      role: 'Co-ordinator',
+      imageUrl: '/sri.png',
+      linkedin: 'https://www.linkedin.com/in/srinikesh-peratla-287452379',
+    },
+    {
+      name: 'Vaishnavi',
+      role: 'Co-ordinator',
+      imageUrl: '/vaish.png',
+      linkedin: 'https://www.linkedin.com/in/vaishnavi-patil-077021328/',
+    },
+  ];
 
   // Alumni data for 2024 batch
   const alumni2024 = [
@@ -308,7 +414,7 @@ export default function AboutPage() {
           </h2>
           
           {/* Batch Toggle Buttons */}
-          <div className="flex justify-center gap-4 mb-20">
+          <div className="flex flex-wrap justify-center gap-4 mb-20">
             <button
               onClick={() => setSelectedBatch('current')}
               className={`px-6 py-2.5 rounded-lg font-semibold transition-all ${
@@ -318,6 +424,16 @@ export default function AboutPage() {
               }`}
             >
               Our Team
+            </button>
+            <button
+              onClick={() => setSelectedBatch('2025')}
+              className={`px-6 py-2.5 rounded-lg font-semibold transition-all ${
+                selectedBatch === '2025'
+                  ? 'bg-amber-500 text-slate-900 shadow-lg'
+                  : 'bg-slate-800 text-amber-400 hover:bg-slate-700'
+              }`}
+            >
+              2025 Team
             </button>
             <button
               onClick={() => setSelectedBatch('2024')}
@@ -345,6 +461,9 @@ export default function AboutPage() {
           <div className="max-w-5xl mx-auto">
             <div className="grid grid-cols-2 justify-items-center gap-x-4 gap-y-20 md:grid-cols-3 md:gap-x-8">
               {selectedBatch === 'current' && sortedTeamMembers.map((member, index) => (
+                <TeamMemberCard key={member.name} member={member} index={index} />
+              ))}
+              {selectedBatch === '2025' && team2025.map((member, index) => (
                 <TeamMemberCard key={member.name} member={member} index={index} />
               ))}
               {selectedBatch === '2024' && alumni2024.map((member, index) => (
