@@ -791,7 +791,7 @@ export const teamMembers = [
   },
   {
     name: 'Vishwak',
-    role: 'Co-ordinator',
+    role: 'Technical Lead',
     imageUrl: '/vishwak3.png',
     linkedin: 'https://www.linkedin.com/in/c-vishwak-sena-b61212286/',
   },

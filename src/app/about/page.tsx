@@ -30,7 +30,8 @@ export default function AboutPage() {
       'Vice-President': 2,
       'Creative Head': 3,
       'Cash Capzz': 4,
-      'Co-ordinator': 5,
+      'Technical Lead': 5,
+      'Co-ordinator': 6,
     };
     
     const orderA = roleOrder[a.role] || 999;
@@ -81,7 +82,7 @@ export default function AboutPage() {
     },
     {
       name: 'Vishwak',
-      role: 'Co-ordinator',
+      role: 'Technical Lead',
       imageUrl: '/vishwak3.png',
       linkedin: 'https://www.linkedin.com/in/c-vishwak-sena-b61212286/',
     },
